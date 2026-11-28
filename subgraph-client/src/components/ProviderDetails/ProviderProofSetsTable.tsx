@@ -4,7 +4,8 @@ import { Link } from "react-router-dom";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Pagination } from "@/components/ui/pagination";
 import { Skeleton } from "@/components/ui/skeleton";
-import { formatDataSize, formatDate } from "@/utility/helper";
+import { useNetwork } from "@/contexts/NetworkContext";
+import { formatDataSize, formatDate, formatProofEpoch } from "@/utility/helper";
 import type { DataSet } from "@/utility/types";
 
 interface ProviderProofSetsTableProps {
@@ -26,6 +27,8 @@ export const ProviderProofSetsTable: React.FC<ProviderProofSetsTableProps> = ({
   onPageChange,
   itemsPerPage,
 }) => {
+  const { network } = useNetwork();
+
   if (isLoading) {
     return <ProviderProofSetsTableSkeleton itemsPerPage={itemsPerPage} />;
   }
@@ -72,7 +75,7 @@ export const ProviderProofSetsTable: React.FC<ProviderProofSetsTableProps> = ({
                 <th className="text-left p-2 font-medium">Status</th>
                 <th className="text-left p-2 font-medium">Data Size</th>
                 <th className="text-left p-2 font-medium">Pieces</th>
-                <th className="text-left p-2 font-medium">Last Proven Epoch</th>
+                <th className="text-left p-2 font-medium">Last Proof (UTC)</th>
                 <th className="text-left p-2 font-medium">Created At</th>
               </tr>
             </thead>
@@ -104,9 +107,7 @@ export const ProviderProofSetsTable: React.FC<ProviderProofSetsTableProps> = ({
                   </td>
                   <td className="p-2">{formatDataSize(proofSet.totalDataSize)}</td>
                   <td className="p-2">{proofSet.totalRoots}</td>
-                  <td className="p-2">
-                    {proofSet.lastProvenEpoch ? Number(proofSet.lastProvenEpoch).toLocaleString() : "Never"}
-                  </td>
+                  <td className="p-2">{formatProofEpoch(proofSet.lastProvenEpoch, network)}</td>
                   <td className="p-2">{formatDate(proofSet.createdAt, false)}</td>
                 </tr>
               ))}

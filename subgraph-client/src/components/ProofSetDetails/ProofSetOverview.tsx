@@ -3,8 +3,9 @@ import type React from "react";
 import { Link } from "react-router-dom";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useNetwork } from "@/contexts/NetworkContext";
 import { MISSED_PROVING_PERIODS_TOOLTIP } from "@/utility/constants";
-import { formatDataSize, formatDate, formatTokenAmount } from "@/utility/helper";
+import { formatDataSize, formatDate, formatProofEpoch, formatTokenAmount } from "@/utility/helper";
 import type { DataSet } from "@/utility/types";
 import { InfoTooltip } from "../shared/InfoTooltip";
 
@@ -15,6 +16,8 @@ interface ProofSetOverviewProps {
 }
 
 export const ProofSetOverview: React.FC<ProofSetOverviewProps> = ({ proofSet, isLoading, error }) => {
+  const { network } = useNetwork();
+
   if (isLoading) {
     return <ProofSetOverviewSkeleton />;
   }
@@ -84,8 +87,8 @@ export const ProofSetOverview: React.FC<ProofSetOverviewProps> = ({ proofSet, is
           <span>{proofSet.totalFaultedPeriods}</span>
         </div>
         <div className="flex justify-between border-b py-2">
-          <span className="font-medium">Last Proven:</span>
-          <span>{proofSet.lastProvenEpoch !== "0" ? Number(proofSet.lastProvenEpoch).toLocaleString() : "Never"}</span>
+          <span className="font-medium">Last Proof (UTC):</span>
+          <span>{formatProofEpoch(proofSet.lastProvenEpoch, network)}</span>
         </div>
         <div className="flex justify-between border-b py-2">
           <span className="font-medium">Next Challenge:</span>

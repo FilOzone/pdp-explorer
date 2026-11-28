@@ -4,7 +4,8 @@ import { Link } from "react-router-dom";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Pagination } from "@/components/ui/pagination";
 import { Skeleton } from "@/components/ui/skeleton";
-import { formatDataSize, formatDate } from "@/utility/helper";
+import { useNetwork } from "@/contexts/NetworkContext";
+import { formatDataSize, formatDate, formatProofEpoch } from "@/utility/helper";
 import type { RootData } from "@/utility/types";
 
 interface PieceDataSetsTableProps {
@@ -26,6 +27,8 @@ export const PieceDataSetsTable: React.FC<PieceDataSetsTableProps> = ({
   onPageChange,
   itemsPerPage,
 }) => {
+  const { network } = useNetwork();
+
   if (isLoading) {
     return <ProviderProofSetsTableSkeleton itemsPerPage={itemsPerPage} />;
   }
@@ -73,7 +76,7 @@ export const PieceDataSetsTable: React.FC<PieceDataSetsTableProps> = ({
                 <th className="text-left p-2 font-medium">Status</th>
                 <th className="text-left p-2 font-medium">Data Size</th>
                 <th className="text-left p-2 font-medium">Pieces</th>
-                <th className="text-left p-2 font-medium">Last Proven Epoch</th>
+                <th className="text-left p-2 font-medium">Last Proof (UTC)</th>
                 <th className="text-left p-2 font-medium">Created At</th>
               </tr>
             </thead>
@@ -117,11 +120,7 @@ export const PieceDataSetsTable: React.FC<PieceDataSetsTableProps> = ({
                   </td>
                   <td className="p-2">{formatDataSize(rootData.proofSet.totalDataSize)}</td>
                   <td className="p-2">{rootData.proofSet.totalRoots}</td>
-                  <td className="p-2">
-                    {rootData.proofSet.lastProvenEpoch
-                      ? Number(rootData.proofSet.lastProvenEpoch).toLocaleString()
-                      : "Never"}
-                  </td>
+                  <td className="p-2">{formatProofEpoch(rootData.proofSet.lastProvenEpoch, network)}</td>
                   <td className="p-2">{formatDate(rootData.proofSet.createdAt, false)}</td>
                 </tr>
               ))}
