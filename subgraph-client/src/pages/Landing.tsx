@@ -250,6 +250,14 @@ export const Landing = () => {
             </div>
           )}
         </form>
+        <a
+          href="https://github.com/FilOzone/pdp-explorer/issues/new/choose"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-block text-sm text-primary underline underline-offset-4"
+        >
+          Report an issue
+        </a>
       </div>
 
       {/* Network Wide Metrics Section */}
