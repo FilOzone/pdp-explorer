@@ -93,6 +93,7 @@ export const Providers = () => {
           currentPage={currentPage}
           totalPages={Math.ceil(totalProviders / ITEMS_PER_PAGE)}
           onPageChange={setCurrentPage}
+          showPageJump={!validatedSearch}
         />
       )}
     </div>
