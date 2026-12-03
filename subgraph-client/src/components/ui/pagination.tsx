@@ -7,9 +7,15 @@ interface PaginationProps {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
+  showPageJump?: boolean;
 }
 
-export const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, onPageChange }) => {
+export const Pagination: React.FC<PaginationProps> = ({
+  currentPage,
+  totalPages,
+  onPageChange,
+  showPageJump = true,
+}) => {
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   const visiblePages = pages.filter((page) => {
@@ -62,7 +68,7 @@ export const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages,
         <ChevronRight className="h-4 w-4" />
       </Button>
 
-      {totalPages > 1 && (
+      {showPageJump && totalPages > 1 && (
         <form
           className="flex items-center gap-2"
           onSubmit={(event) => {
