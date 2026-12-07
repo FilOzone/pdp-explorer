@@ -87,7 +87,7 @@ export const ProofSetOverview: React.FC<ProofSetOverviewProps> = ({ proofSet, is
           <span>{proofSet.totalFaultedPeriods}</span>
         </div>
         <div className="flex justify-between border-b py-2">
-          <span className="font-medium">Last Proof (UTC):</span>
+          <span className="font-medium">Last Proof:</span>
           <span>{formatProofEpoch(proofSet.lastProvenEpoch, network)}</span>
         </div>
         <div className="flex justify-between border-b py-2">

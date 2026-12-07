@@ -76,7 +76,7 @@ export const PieceDataSetsTable: React.FC<PieceDataSetsTableProps> = ({
                 <th className="text-left p-2 font-medium">Status</th>
                 <th className="text-left p-2 font-medium">Data Size</th>
                 <th className="text-left p-2 font-medium">Pieces</th>
-                <th className="text-left p-2 font-medium">Last Proof (UTC)</th>
+                <th className="text-left p-2 font-medium">Last Proof</th>
                 <th className="text-left p-2 font-medium">Created At</th>
               </tr>
             </thead>

@@ -1,6 +1,7 @@
 import cookie from "js-cookie";
 import { CID } from "multiformats/cid";
 import type { Network } from "@/contexts/NetworkContext";
+import { FILECOIN_EPOCH_SECONDS, FILECOIN_GENESIS_TIMESTAMPS } from "@/utility/constants";
 
 export const getLocalStorage = (key: string) => {
   if (window) {
@@ -88,11 +89,9 @@ export const formatDate = (timestamp: string | number | null, showTime: boolean 
       });
 };
 
-// Each Filecoin epoch starts 30 seconds after the previous one.
 export function formatProofEpoch(epoch: string, network: Network) {
   if (!epoch || epoch === "0") return "Never";
-  const genesis = network === "mainnet" ? 1598306400 : 1667326380;
-  const timestamp = new Date((genesis + Number(epoch) * 30) * 1000);
+  const timestamp = new Date((FILECOIN_GENESIS_TIMESTAMPS[network] + Number(epoch) * FILECOIN_EPOCH_SECONDS) * 1000);
   return `${timestamp.toISOString().slice(0, 19).replace("T", " ")} UTC`;
 }
 

@@ -50,7 +50,7 @@ export const ProofSetsTable: React.FC<ProofSetsTableProps> = ({ dataSets, isLoad
             <th className="text-left p-4 font-medium">Total Pieces</th>
             <th className="text-left p-4 font-medium">Proved Pieces</th>
             <th className="text-left p-4 font-medium">Data Size</th>
-            <th className="text-left p-4 font-medium">Last Proof (UTC)</th>
+            <th className="text-left p-4 font-medium">Last Proof</th>
             <th className="text-left p-4 font-medium">Next Challenge</th>
           </tr>
         </thead>
