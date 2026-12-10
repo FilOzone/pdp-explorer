@@ -52,7 +52,7 @@ export const ActivityTabs: React.FC<ActivityTabsProps> = ({
   const [activeTab, setActiveTab] = useState<"transactions" | "eventLogs">("transactions");
   const explorerUrl = explorerUrls[network];
 
-  const renderPagination = (total: number | string) => {
+  const renderPagination = (total: number | string, showPageJump: boolean) => {
     total = Number(total);
     if (total <= itemsPerPage) return null;
     return (
@@ -61,6 +61,7 @@ export const ActivityTabs: React.FC<ActivityTabsProps> = ({
           currentPage={currentPage}
           totalPages={Math.ceil(total / itemsPerPage)}
           onPageChange={onPageChange}
+          showPageJump={showPageJump}
         />
       </div>
     );
@@ -147,7 +148,7 @@ export const ActivityTabs: React.FC<ActivityTabsProps> = ({
               )}
             </div>
           )}
-          {renderPagination(totalTransactions)}
+          {renderPagination(totalTransactions, methodFilter === "All Methods")}
         </TabsContent>
 
         {/* Event Logs Tab */}
@@ -225,7 +226,7 @@ export const ActivityTabs: React.FC<ActivityTabsProps> = ({
               )}
             </div>
           )}
-          {renderPagination(totalEventLogs)}
+          {renderPagination(totalEventLogs, eventFilter === "All Events")}
         </TabsContent>
       </Tabs>
     </div>
