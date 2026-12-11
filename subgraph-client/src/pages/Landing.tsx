@@ -349,6 +349,17 @@ export const Landing = () => {
               <p className="text-sm text-muted-foreground">Contribute to this explorer application</p>
             </a>
           </div>
+          <p className="mt-6 text-center text-sm text-muted-foreground">
+            Found a problem?{" "}
+            <a
+              href="https://github.com/FilOzone/pdp-explorer/issues/new?template=bug_report.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline underline-offset-4"
+            >
+              Report an issue
+            </a>
+          </p>
         </div>
       </div>
     </div>
