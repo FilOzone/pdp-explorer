@@ -1,3 +1,13 @@
+// Filecoin specification (Storage Power Consensus): https://spec.filecoin.io/
+export const FILECOIN_EPOCH_SECONDS = 30;
+
+// Mainnet and Calibration genesis block timestamps (Unix seconds):
+// https://github.com/FilOzone/synapse-sdk/blob/master/packages/synapse-core/src/chains.ts
+export const FILECOIN_GENESIS_TIMESTAMPS = {
+  mainnet: 1598306400,
+  calibration: 1667326380,
+};
+
 export const trackedEvents = [
   "DataSetCreated",
   "StorageProviderChanged",

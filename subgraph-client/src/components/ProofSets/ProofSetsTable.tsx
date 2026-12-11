@@ -3,7 +3,8 @@ import type React from "react";
 import { Link } from "react-router-dom";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
-import { formatDataSize } from "@/utility/helper";
+import { useNetwork } from "@/contexts/NetworkContext";
+import { formatDataSize, formatProofEpoch } from "@/utility/helper";
 import type { DataSet } from "@/utility/types";
 
 interface ProofSetsTableProps {
@@ -14,6 +15,8 @@ interface ProofSetsTableProps {
 }
 
 export const ProofSetsTable: React.FC<ProofSetsTableProps> = ({ dataSets, isLoading, error, searchQuery }) => {
+  const { network } = useNetwork();
+
   if (isLoading) {
     return <ProofSetsTableSkeleton itemsPerPage={10} />;
   }
@@ -47,7 +50,7 @@ export const ProofSetsTable: React.FC<ProofSetsTableProps> = ({ dataSets, isLoad
             <th className="text-left p-4 font-medium">Total Pieces</th>
             <th className="text-left p-4 font-medium">Proved Pieces</th>
             <th className="text-left p-4 font-medium">Data Size</th>
-            <th className="text-left p-4 font-medium">Last Proof Epoch</th>
+            <th className="text-left p-4 font-medium">Last Proof</th>
             <th className="text-left p-4 font-medium">Next Challenge</th>
           </tr>
         </thead>
@@ -88,9 +91,7 @@ export const ProofSetsTable: React.FC<ProofSetsTableProps> = ({ dataSets, isLoad
               <td className="p-4">{dataSet.totalRoots}</td>
               <td className="p-4">{dataSet.totalProvedRoots}</td>
               <td className="p-4">{formatDataSize(dataSet.totalDataSize)}</td>
-              <td className="p-4">
-                {dataSet.lastProvenEpoch ? Number(dataSet.lastProvenEpoch).toLocaleString() : "Never"}
-              </td>
+              <td className="p-4">{formatProofEpoch(dataSet.lastProvenEpoch, network)}</td>
               <td className="p-4">
                 {dataSet.nextChallengeEpoch ? Number(dataSet.nextChallengeEpoch).toLocaleString() : "N/A"}
               </td>
