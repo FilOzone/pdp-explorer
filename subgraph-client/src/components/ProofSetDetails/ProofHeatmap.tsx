@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { decodeRootCid, formatDate } from "@/utility/helper";
+import { decodeRootCid, formatUtcTimestamp } from "@/utility/helper";
 import type { Root } from "@/utility/types";
 
 const ProofHeatmap = ({ roots }: { roots: Root[] }) => {
@@ -69,12 +69,8 @@ const ProofHeatmap = ({ roots }: { roots: Root[] }) => {
                   {status !== "unchallenged" && (
                     <p className="text-xs font-medium">Health Score: {healthPercentage}%</p>
                   )}
-                  <p className="text-xs">
-                    Last Proven: {root.lastProvenAt !== "0" ? formatDate(root.lastProvenAt) : "Never"}
-                  </p>
-                  <p className="text-xs">
-                    Last Missed Period: {root.lastFaultedAt !== "0" ? formatDate(root.lastFaultedAt) : "Never"}
-                  </p>
+                  <p className="text-xs">Last Proven: {formatUtcTimestamp(root.lastProvenAt)}</p>
+                  <p className="text-xs">Last Missed Period: {formatUtcTimestamp(root.lastFaultedAt)}</p>
                 </div>
               </TooltipContent>
             </Tooltip>

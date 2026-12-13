@@ -89,10 +89,16 @@ export const formatDate = (timestamp: string | number | null, showTime: boolean 
       });
 };
 
-export function formatProofEpoch(epoch: string, network: Network) {
-  if (!epoch || epoch === "0") return "Never";
-  const timestamp = new Date((FILECOIN_GENESIS_TIMESTAMPS[network] + Number(epoch) * FILECOIN_EPOCH_SECONDS) * 1000);
-  return `${timestamp.toISOString().slice(0, 19).replace("T", " ")} UTC`;
+export function formatUtcTimestamp(timestamp: string | number) {
+  const seconds = Number(timestamp);
+  if (!seconds) return "Never";
+  return `${new Date(seconds * 1000).toISOString().slice(0, 19).replace("T", " ")} UTC`;
+}
+
+export function formatProofEpoch(epoch: string | number, network: Network) {
+  const epochNumber = Number(epoch);
+  if (!epochNumber) return "Never";
+  return formatUtcTimestamp(FILECOIN_GENESIS_TIMESTAMPS[network] + epochNumber * FILECOIN_EPOCH_SECONDS);
 }
 
 // Format file size for display

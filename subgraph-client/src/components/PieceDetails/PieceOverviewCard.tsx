@@ -2,6 +2,8 @@ import { AlertTriangle } from "lucide-react";
 import type React from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useNetwork } from "@/contexts/NetworkContext";
+import { formatProofEpoch } from "@/utility/helper";
 import type { RootData } from "@/utility/types";
 
 interface PieceOverviewCardProps {
@@ -11,6 +13,8 @@ interface PieceOverviewCardProps {
 }
 
 export const PieceOverviewCard: React.FC<PieceOverviewCardProps> = ({ pieceDetails, isLoading, error }) => {
+  const { network } = useNetwork();
+
   if (isLoading) {
     return <ProviderOverviewSkeleton />;
   }
@@ -52,18 +56,10 @@ export const PieceOverviewCard: React.FC<PieceOverviewCardProps> = ({ pieceDetai
     return uniqueProviderIds.size;
   }
 
-  function getLastUpdatedTime(pieceDetails: RootData[]) {
-    const lastUpdatedTime = pieceDetails.reduce((prev, current) => {
-      const timestamp = Number(current.proofSet.updatedAt);
-      if (!Number.isNaN(timestamp)) {
-        const currentTime = new Date(timestamp * 1000);
-        return currentTime > prev ? currentTime : prev;
-      } else {
-        return prev;
-      }
-    }, new Date(0));
-    return lastUpdatedTime.toLocaleString();
-  }
+  const lastProvenEpoch = pieceDetails.reduce(
+    (latest, { proofSet }) => Math.max(latest, Number(proofSet.lastProvenEpoch)),
+    0,
+  );
 
   return (
     <div className="p-4 border rounded">
@@ -71,7 +67,7 @@ export const PieceOverviewCard: React.FC<PieceOverviewCardProps> = ({ pieceDetai
       <div className="grid grid-cols-2 gap-4">
         <InfoItem title="Total Data Sets" value={getDatesetCount(pieceDetails)} />
         <InfoItem title="Total Provider Count" value={getProviderCount(pieceDetails)} />
-        <InfoItem title="Last Proving Time" value={getLastUpdatedTime(pieceDetails)} />
+        <InfoItem title="Last Proving Time" value={formatProofEpoch(lastProvenEpoch, network)} />
       </div>
     </div>
   );
