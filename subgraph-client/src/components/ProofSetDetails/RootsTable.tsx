@@ -4,7 +4,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Pagination } from "@/components/ui/pagination";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useNetwork } from "@/contexts/NetworkContext";
-import { decodeRootCid, formatDataSize, formatDate } from "@/utility/helper";
+import { decodeRootCid, formatDataSize, formatUtcTimestamp } from "@/utility/helper";
 import type { Root } from "@/utility/types";
 import { CopyableText } from "../shared/CopyableText";
 
@@ -114,8 +114,8 @@ export const RootsTable: React.FC<RootsTableProps> = ({
                         {root.totalPeriodsFaulted || 0}
                       </span>
                     </td>
-                    <td className="p-2">{root.lastProvenAt !== "0" ? formatDate(root.lastProvenAt) : "Never"}</td>
-                    <td className="p-2">{root.lastFaultedAt !== "0" ? formatDate(root.lastFaultedAt) : "Never"}</td>
+                    <td className="p-2">{formatUtcTimestamp(root.lastProvenAt)}</td>
+                    <td className="p-2">{formatUtcTimestamp(root.lastFaultedAt)}</td>
                   </tr>
                 );
               })}
